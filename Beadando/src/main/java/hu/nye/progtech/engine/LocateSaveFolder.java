@@ -7,6 +7,7 @@ import java.io.File;
 
 
 public class LocateSaveFolder {
+    public static int avaibleSaves = 0;
 
     public String UserFolder = System.getProperty("user.home") + File.separator + "Documents";
     public String SaveFolder = UserFolder + File.separator + "RushHourNYE";
@@ -55,6 +56,7 @@ public class LocateSaveFolder {
 
             System.out.println((i + 1) + ". " + fileName);
         }
+        avaibleSaves = files.length;
     }
 
     public String getSavedGame(int index) {

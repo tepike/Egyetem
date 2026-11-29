@@ -17,10 +17,6 @@ public class Run {
         mapVO.setupMap();
         this.mapVO = mapVO;
         this.player=mapVO.getPlayer();
-        for(Player p: player){
-            System.out.println("Run voidba player: "+p.playerName);
-            System.out.println("x:"+p.getExitX()+"\ny: "+p.getExitY());
-        }
     }
     public void Start() throws IOException {
         LocateSaveFolder locateSaveFolder = new LocateSaveFolder();

@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class MenuCommand extends Run {
 
-    static boolean inGame;
+    private static boolean inGame;
     static boolean commandFound = false;
     public int invalidCommand = 0;
     static final String[] avaibleCommands = new String[]{"Start", "Load", "Exit"};
@@ -22,7 +22,7 @@ public class MenuCommand extends Run {
         inGame = false;
         System.out.println("\n=== MENU COMMANDS ===");
         for (int i = 0; i < avaibleCommands.length; i++) {
-            System.out.println(avaibleCommands[i]);
+            System.out.println("\t\t"+avaibleCommands[i]);
         }
         while (!inGame) {
             switch (inputCommand()) {
@@ -30,9 +30,10 @@ public class MenuCommand extends Run {
                     System.out.println("Start sikeres");
                     inGame = true;
                     new JatekMezo().printMap(getMapVO(),getPlayer());
+                    new InGameCommand(getMapVO()).gameCommand();
                     break;
                 case "load":
-                    System.out.println("Load sikeres");
+                    System.out.println("\nSaved Maps:");
                     inGame = true;
                     new LoadGame().LoadGame(getMapVO());
                     new JatekMezo().printMap(getMapVO(),getPlayer());
@@ -48,13 +49,11 @@ public class MenuCommand extends Run {
             }
 
         }
-        System.out.println("Kiléptünk az !inGame while-ból");
     }
 
     protected boolean checkCommand(String command) {
         for (int i = 0; i < avaibleCommands.length; i++) {
             if (avaibleCommands[i].equalsIgnoreCase(command)) {
-                System.out.println(avaibleCommands[i] + " == " + command);
                 commandFound = true;
             }
         }
@@ -71,14 +70,16 @@ public class MenuCommand extends Run {
             if (invalidCommand == 3) {
                 System.out.println("\nPlease use avaible command");
                 for (int i = 0; i < avaibleCommands.length; i++) {
-                    System.out.println(" " + avaibleCommands[i] + " ");
+                    System.out.println("\t\t" + avaibleCommands[i]);
                 }
                 invalidCommand = 0;
             }
             inputCommand();
         }
-        System.out.println("inputCommand while ciklus vége");
         return command;
     }
 
+    public static boolean isInGame() {
+        return inGame;
+    }
 }

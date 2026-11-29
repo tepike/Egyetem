@@ -39,7 +39,7 @@ public class MapVO {
         BufferedReader br;
         int readHeight = 0;
         map = new String[numberOfColumns][numberOfRows];
-        if (mapName.equals("default")) {
+        if (LocateSaveFolder.avaibleSaves==0) {
             br = new BufferedReader(new FileReader("Beadando/src/main/resources/map/default.txt"));
         } else {
             br = new BufferedReader((new FileReader(new LocateSaveFolder().SaveFolder + File.separator + mapName + ".txt")));
