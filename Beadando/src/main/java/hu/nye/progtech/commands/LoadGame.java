@@ -3,10 +3,11 @@ package hu.nye.progtech.commands;
 import hu.nye.progtech.engine.LocateSaveFolder;
 import hu.nye.progtech.map.MapVO;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class LoadGame  {
-    public void LoadGame(MapVO mapVO) {
+    public void LoadGame(MapVO mapVO){
         new LocateSaveFolder().PrintSavedFiles(mapVO);
         int index=new Scanner(System.in).nextInt();
         String loadMap= new LocateSaveFolder().getSavedGame(index - 1);

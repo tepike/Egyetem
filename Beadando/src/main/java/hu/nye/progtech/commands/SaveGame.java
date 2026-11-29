@@ -9,6 +9,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -25,7 +26,6 @@ public class SaveGame extends LocateSaveFolder {
             for (int y = 0; y < 6; y++) {
                 for (int x = 0; x < 12; x++) {
                     bw.write(String.valueOf(map[y][x]));
-                    System.out.println("Txt-be irt adat[y]:" + y + " [x]:" + x + " = " + map[y][x]);
                 }
                 bw.newLine();
             }
@@ -39,9 +39,10 @@ public class SaveGame extends LocateSaveFolder {
         }
     }
 
-    public void savetGame(MapVO map, String mentes) throws FileNotFoundException {
+    public void saveGame(MapVO map, String mentes) throws FileNotFoundException {
 
         String[][] mapSave = map.getMap();
+        List<Player> player = map.getPlayer();
         String location = SaveFolder + File.separator + mentes + ".txt";
 
         try {
@@ -53,21 +54,19 @@ public class SaveGame extends LocateSaveFolder {
                 bw.newLine();
             }
             bw.newLine();
-            //Player1: Player1 0 3
-            /*
-            bw.write("Player1: "+ players.getFirst().playerName+
-                                    " "+
-                                   players.getFirst().getExitX()+
-                                    " "+
-                    players.getFirst().getExitY()
+
+            bw.write("Player1: " + player.getFirst().playerName +
+                    " " +
+                    player.getFirst().getExitX() +
+                    " " +
+                    player.getFirst().getExitY()
             );
-            bw.write("Player2: "+ players.getLast().playerName+
-                    " "+
-                    players.getLast().getExitY()+
-                    " "+
-                    players.getLast().getExitY()
+            bw.write("\nPlayer2: " + player.getLast().playerName +
+                    " " +
+                    player.getLast().getExitY() +
+                    " " +
+                    player.getLast().getExitY()
             );
-            */
 
             bw.close();
         } catch (Exception e) {

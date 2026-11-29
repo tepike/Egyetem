@@ -31,10 +31,9 @@ public class JatekMezo  {
     public void printMap(MapVO map,List<Player> player){
         String[][] mapData =map.getMap();
 
-        System.out.println("\nNeve: "+ player.get(0).playerName+" Kilepesi adat x: "+player.get(0).getExitX()+" y: "+player.get(0).getExitY());
-        int player1ExitX= player.get(0).getExitX();
+        //System.out.println("\nNeve: "+ player.get(0).playerName+" Kilepesi adat x: "+player.get(0).getExitX()+" y: "+player.get(0).getExitY());
+        //System.out.println("\nNeve: "+ player.get(1).playerName+" Kilepesi adat x: "+player.get(1).getExitX()+" y: "+player.get(1).getExitY());
         int player1ExitY= player.get(0).getExitY();
-        int player2ExitX= player.get(1).getExitX();
         int player2ExitY= player.get(1).getExitY();
 
 
@@ -51,7 +50,7 @@ public class JatekMezo  {
             for(int j=0;j<sor;j++){
 
                 //Kijárat rajzolása
-                if(j == 0 && j == player1ExitX){
+                if(j == 0){
                     if(player1ExitY==i)System.out.print("\u2705"+"\t");
                     else System.out.print("\u26D4"+"\t");
                 }

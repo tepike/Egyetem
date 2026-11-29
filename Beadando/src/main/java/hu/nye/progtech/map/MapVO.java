@@ -15,7 +15,7 @@ public class MapVO {
     static final int numberOfColumns = 6;
     private String[][] map;
     public static String mapName = "default";
-    private final List<Player> player=new ArrayList<>();
+    private final List<Player> player = new ArrayList<>();
 
 
     public void setupMap() {
@@ -58,7 +58,6 @@ public class MapVO {
                     }
 
                 }
-
 
                 if (line != null) {
                     String[] temp = line.split(" ");
