@@ -96,14 +96,6 @@ public class MapVO {
         return map;
     }
 
-    public String getMapName() {
-        return mapName;
-    }
-
-    public void setMapName(String mapName) {
-        MapVO.mapName = mapName;
-    }
-
     public List<Player> getPlayer() {
         return player;
     }

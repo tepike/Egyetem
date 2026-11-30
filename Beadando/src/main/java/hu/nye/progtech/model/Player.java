@@ -8,8 +8,7 @@ public class Player {
     public String playerName;
     private int exitX;
     private int exitY;
-    public List<Car> car;
-    public List<Player> players;
+
 
     public Player(String name) {
         playerName = name;
@@ -36,12 +35,6 @@ public class Player {
         playerId = 1;
     }
 
-    public List<Car> getCar() {
-        return car;
-    }
 
-    public void setCar(List<Car> car) {
-        this.car = car;
-    }
 
 }

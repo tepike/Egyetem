@@ -9,20 +9,22 @@ public class Barrier implements GameObjects {
 
     Position pos;
     Position.orientation orientation;
+    int lengt;
 
 
-    public Barrier(Position position, Position.orientation orientation) {
-        pos.setX(position.getX());
-        pos.setY(position.getY());
+
+    public Barrier(Position position, Position.orientation orientation,int lengt) {
+        this.pos=position;
         this.orientation = orientation;
+        this.lengt=lengt;
     }
 
 
     @Override
     public List<Position> getOccupiedPositions() {
         List<Position> result = new ArrayList<>();
-/*
-        for (int i = 0; i < barierLength; i++) {
+
+        for (int i = 0; i < lengt; i++) {
 
             if (orientation == Position.orientation.HORIZONTAL) {
                 result.add(new Position(pos.getX() + i,pos.getY()));
@@ -32,7 +34,7 @@ public class Barrier implements GameObjects {
             }
 
         }
-*/
+
         return result;
     }
 
@@ -50,7 +52,7 @@ public class Barrier implements GameObjects {
                 }
             }
             if (!position.isEmpty()) {
-                Barrier barrier = new Barrier(position.get(0), Position.orientation.HORIZONTAL);
+                Barrier barrier = new Barrier(position.getFirst(), Position.orientation.HORIZONTAL,position.size());
                 ObjectList.addObject(barrier);
                 position.clear();
             }
@@ -61,15 +63,24 @@ public class Barrier implements GameObjects {
             for (int j = 0; j < mapVo.getNumberOfColumns(); j++) {
                 String element = map[j][i];
                 if (element.equals("v")) {
-                    position.add(new Position(i, j));
+                    position.add(new Position(j, i));
                 }
             }
             if (!position.isEmpty()) {
-                Barrier barrier = new Barrier(position.get(0), Position.orientation.VERTICAL);
+                Barrier barrier = new Barrier(position.getFirst(), Position.orientation.VERTICAL,position.size());
                 ObjectList.addObject(barrier);
                 position.clear();
             }
         }
+        //Törölj ki ha megvan az elemzés
+//        System.out.println("\nKigyűjtött adatok:\n");
+//        for (GameObjects object : new ObjectList().getObjectList()) {
+//            System.out.println(object);
+//
+//            for (Position p : object.getOccupiedPositions()) {
+//                System.out.println("   " + p.getX() + ", " + p.getY());
+//            }
+//        }
     }
 
 

@@ -1,13 +1,15 @@
 package hu.nye.progtech.commands;
 
-import hu.nye.progtech.engine.Game;
 import hu.nye.progtech.engine.JatekMezo;
 import hu.nye.progtech.engine.Run;
 import hu.nye.progtech.map.MapVO;
+import hu.nye.progtech.model.Player;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class MenuCommand extends Run {
+
 
     private static boolean inGame;
     static boolean commandFound = false;
@@ -19,25 +21,25 @@ public class MenuCommand extends Run {
     }
 
     public void printMenuCommand() {
+        InGameCommand inGameCommand=new InGameCommand(getMapVO());
+        LoadGame loadGame= new LoadGame();
         inGame = false;
         System.out.println("\n=== MENU COMMANDS ===");
         for (int i = 0; i < avaibleCommands.length; i++) {
-            System.out.println("\t\t"+avaibleCommands[i]);
+            System.out.println("\t\t" + avaibleCommands[i]);
         }
         while (!inGame) {
             switch (inputCommand()) {
                 case "start":
-                    System.out.println("Start sikeres");
+                    System.out.println("\n");
                     inGame = true;
-                    new JatekMezo().printMap(getMapVO(),getPlayer());
-                    new InGameCommand(getMapVO()).gameCommand();
+                    inGameCommand.gameCommand();
                     break;
                 case "load":
                     System.out.println("\nSaved Maps:");
                     inGame = true;
-                    new LoadGame().LoadGame(getMapVO());
-                    new JatekMezo().printMap(getMapVO(),getPlayer());
-                    //Betöltés elindit
+                    loadGame.LoadGame(getMapVO());
+                    inGameCommand.gameCommand();
                     break;
                 case "exit":
                     System.out.println("Exit sikeres");
@@ -82,4 +84,6 @@ public class MenuCommand extends Run {
     public static boolean isInGame() {
         return inGame;
     }
+
+
 }
