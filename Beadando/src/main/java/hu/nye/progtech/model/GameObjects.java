@@ -4,6 +4,8 @@ import java.util.List;
 
 public interface GameObjects {
     List<Position> getOccupiedPositions();
+    Position.orientation getOrientation();
+    int getLength();
 
     default boolean containsPosition(int x, int y) {
         for(Position p : getOccupiedPositions()) {

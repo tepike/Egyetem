@@ -48,8 +48,8 @@ Akadály Horizontal:(4) \u1F6E2 -> \uD83D\uDEE2  🛢
             for (int j = 0; j < sor; j++) {
 
                 //Kijárat rajzolása
-                if (j == 11) {
-                    if (player1ExitY == i) System.out.print("\u2705" + "\t");
+                if (j == 0) {
+                    if (player2ExitY == i) System.out.print("\u2705" + "\t");
                     else System.out.print("\u26D4" + "\t");
                 }
                 //Itt kell kigyűjteni az akadályokat/player autókat
@@ -63,8 +63,8 @@ Akadály Horizontal:(4) \u1F6E2 -> \uD83D\uDEE2  🛢
 
 
                 //Kijárat rajzolása
-                if (j == 0) {
-                    if (player2ExitY == i) System.out.print("\u2705" + "\t");
+                if (j == 11) {
+                    if (player1ExitY == i) System.out.print("\u2705" + "\t");
                     else System.out.print("\u26D4" + "\t");
                 }
 

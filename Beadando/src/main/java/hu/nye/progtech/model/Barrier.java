@@ -12,11 +12,10 @@ public class Barrier implements GameObjects {
     int lengt;
 
 
-
-    public Barrier(Position position, Position.orientation orientation,int lengt) {
-        this.pos=position;
+    public Barrier(Position position, Position.orientation orientation, int lengt) {
+        this.pos = position;
         this.orientation = orientation;
-        this.lengt=lengt;
+        this.lengt = lengt;
     }
 
 
@@ -27,15 +26,24 @@ public class Barrier implements GameObjects {
         for (int i = 0; i < lengt; i++) {
 
             if (orientation == Position.orientation.HORIZONTAL) {
-                result.add(new Position(pos.getX() + i,pos.getY()));
-            }
-            else {
+                result.add(new Position(pos.getX() + i, pos.getY()));
+            } else {
                 result.add(new Position(pos.getX(), pos.getY() + i));
             }
 
         }
 
         return result;
+    }
+
+
+    public Position.orientation getOrientation() {
+        return orientation;
+    }
+
+
+    public int getLength() {
+        return lengt;
     }
 
 
@@ -52,7 +60,7 @@ public class Barrier implements GameObjects {
                 }
             }
             if (!position.isEmpty()) {
-                Barrier barrier = new Barrier(position.getFirst(), Position.orientation.HORIZONTAL,position.size());
+                Barrier barrier = new Barrier(position.getFirst(), Position.orientation.HORIZONTAL, position.size());
                 ObjectList.addObject(barrier);
                 position.clear();
             }
@@ -67,8 +75,38 @@ public class Barrier implements GameObjects {
                 }
             }
             if (!position.isEmpty()) {
-                Barrier barrier = new Barrier(position.getFirst(), Position.orientation.VERTICAL,position.size());
+                Barrier barrier = new Barrier(position.getFirst(), Position.orientation.VERTICAL, position.size());
                 ObjectList.addObject(barrier);
+                position.clear();
+            }
+        }
+
+        position.clear();
+
+        for (int i = 0; i < mapVo.getNumberOfColumns(); i++) {
+            for (int j = 0; j < mapVo.getNumberOfRows(); j++) {
+                String element = map[i][j];
+                if (element.equals("1")) {
+                    position.add(new Position(i, j));
+                }
+            }
+            if (!position.isEmpty()) {
+                Car car = new Car(position.getFirst());
+                ObjectList.addObject(car);
+                position.clear();
+            }
+        }
+
+        for (int i = 0; i < mapVo.getNumberOfColumns(); i++) {
+            for (int j = 0; j < mapVo.getNumberOfRows(); j++) {
+                String element = map[i][j];
+                if (element.equals("2")) {
+                    position.add(new Position(j, i));
+                }
+            }
+            if (!position.isEmpty()) {
+                Car car = new Car(position.getFirst());
+                ObjectList.addObject(car);
                 position.clear();
             }
         }

@@ -5,7 +5,8 @@ import java.util.List;
 
 public class Car implements GameObjects {
     static final int Length = 2;
-    static Position pos;
+    Position pos;
+    Position.orientation orientation;
 
 
     @Override
@@ -20,12 +21,17 @@ public class Car implements GameObjects {
     }
 
     public Car(Position pos) {
-        this.pos.setX(pos.getX());
-        this.pos.setY(pos.getY());
+        this.pos=pos;
+        this.orientation=Position.orientation.HORIZONTAL;
     }
 
     public int getLength() {
         return Length;
+    }
+
+    @Override
+    public Position.orientation getOrientation() {
+        return orientation;
     }
 
 

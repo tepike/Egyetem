@@ -13,8 +13,9 @@ public class InGameCommand extends MenuCommand {
     }
 
     static int playerId = 0;
-    public String[] avaibelCommands = {"'Help' -to show commands", "'Name' -to change player name", "'Move A1 1' -to move A1 +1 to Right/Up \n\t'Move A1 -1' -to mobe A1 -1 to Left/Down", "'Save' -then give name", "'Exit' -to close the game\n"};
+    public String[] avaibelCommands = {"'Help' -to show commands", "'Name' -to change player name", "'Move -to change position", "'Save' -then give name", "'Exit' -to close the game\n"};
     private int playersNumber = 0;
+
     public void print(String data) {
         System.out.println(data);
     }
@@ -48,6 +49,25 @@ public class InGameCommand extends MenuCommand {
 
     }
 
+    public void changePosition() {
+        print("Move: ");
+        String move = new Scanner(System.in).nextLine().toLowerCase(Locale.ROOT);
+        String[] moveArray = move.split(" ");
+        int x = moveArray[0].charAt(0) - 'a';
+        int y = Integer.parseInt(String.valueOf(moveArray[0].charAt(1))) - 1;
+        int distance = Integer.parseInt(String.valueOf(moveArray[1]));
+        //Ha a distance távolság a ponttól > 11 akkor túl léphet
+        print("Step: " + move + " x= " + x + " y= " + y + " distance: " + distance);
+        GameObjects selectedObject = ObjectList.findObjectAt(x, y);
+
+
+        if (selectedObject != null) {
+            System.out.println("Irány: "+selectedObject.getOrientation()+" Méret: "+selectedObject.getLength());
+            print("Kezdo ertek x-re nézve: "+selectedObject.getOccupiedPositions().getFirst().getX()+" Vegzo ertek x-re nézve: "+selectedObject.getOccupiedPositions().getLast().getX());
+        }
+
+
+    }
 
 
     public void gameCommand() {
@@ -74,7 +94,7 @@ public class InGameCommand extends MenuCommand {
                 }
                 if (choice == 1 || choice == 2) {
                     if (choice == 1) {
-                        playersNumber=1;
+                        playersNumber = 1;
                         print("Do you want to change name: " + getPlayer().getFirst().playerName + " (Y/N)");
                         String answer = new Scanner(System.in).nextLine();
                         if (answer.equalsIgnoreCase("Y")) {
@@ -83,7 +103,7 @@ public class InGameCommand extends MenuCommand {
 
                     }
                     if (choice == 2) {
-                        playersNumber=2;
+                        playersNumber = 2;
                         print("Do you want to change names? " + getPlayer().getFirst().playerName + " vs " + getPlayer().getLast().playerName + " (Y/N)");
                         String answer = new Scanner(System.in).nextLine();
                         if (answer.equalsIgnoreCase("Y")) {
@@ -107,8 +127,9 @@ public class InGameCommand extends MenuCommand {
             String a = new Scanner(System.in).nextLine();
             switch (a.toLowerCase()) {
                 case "move":
-                    //Kezelje valami voiddal, hogy 1 vagy 2 játékos módból választ
-                    print("Move Mode");
+                    print("'A1 1' -to move A1 +1 to Right/Up \n\t'A1 -1' -to mobe A1 -1 to Left/Down");
+                    changePosition();
+
                     if (playerId == 0) {
                         playerId++;
                     } else playerId--;
@@ -141,8 +162,8 @@ public class InGameCommand extends MenuCommand {
 
 
         }
-        playersNumber=0;
-        playerId=0;
+        playersNumber = 0;
+        playerId = 0;
     }
 }
 
