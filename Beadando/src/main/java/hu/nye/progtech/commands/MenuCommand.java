@@ -24,6 +24,7 @@ public class MenuCommand extends Run {
         InGameCommand inGameCommand=new InGameCommand(getMapVO());
         LoadGame loadGame= new LoadGame();
         inGame = false;
+        System.out.println("Welcome to ");
         System.out.println("\n=== MENU COMMANDS ===");
         for (int i = 0; i < avaibleCommands.length; i++) {
             System.out.println("\t\t" + avaibleCommands[i]);

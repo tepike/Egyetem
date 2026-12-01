@@ -19,8 +19,6 @@ public class LocateSaveFolder {
             System.out.println("Folder doesn't exist");
             folder.mkdir();
             System.out.print("Folder created");
-        } else {
-            System.out.println("Folder exists");
         }
     }
 

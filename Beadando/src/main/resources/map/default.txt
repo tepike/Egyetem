@@ -5,5 +5,5 @@ vv1155555v55
 55555522hhh5
 55555555hh55
 
-Player1: Player1 0 3
-Player2: CPU 11 1
+Player1: Player1 11 2
+Player2: CPU 0 4
