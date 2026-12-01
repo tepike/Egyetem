@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Barrier implements GameObjects {
-
+    private static List<Position> position = new ArrayList<Position>();
     Position pos;
     Position.orientation orientation;
     int lengt;
@@ -49,7 +49,8 @@ public class Barrier implements GameObjects {
 
     public static void getBariersFromMap(MapVO mapVo) {
         String[][] map = mapVo.getMap();
-        List<Position> position = new ArrayList<Position>();
+        position = new ArrayList<Position>();
+        ObjectList.resetObjectList();
 
 
         for (int i = 0; i < mapVo.getNumberOfColumns(); i++) {
@@ -71,7 +72,7 @@ public class Barrier implements GameObjects {
             for (int j = 0; j < mapVo.getNumberOfColumns(); j++) {
                 String element = map[j][i];
                 if (element.equals("v")) {
-                    position.add(new Position(j, i));
+                    position.add(new Position(i, j));
                 }
             }
             if (!position.isEmpty()) {
@@ -87,7 +88,7 @@ public class Barrier implements GameObjects {
             for (int j = 0; j < mapVo.getNumberOfRows(); j++) {
                 String element = map[i][j];
                 if (element.equals("1")) {
-                    position.add(new Position(i, j));
+                    position.add(new Position(j, i));
                 }
             }
             if (!position.isEmpty()) {
@@ -113,10 +114,10 @@ public class Barrier implements GameObjects {
         //Törölj ki ha megvan az elemzés
 //        System.out.println("\nKigyűjtött adatok:\n");
 //        for (GameObjects object : new ObjectList().getObjectList()) {
-//            System.out.println(object);
+//            System.out.println("\n"+object);
 //
 //            for (Position p : object.getOccupiedPositions()) {
-//                System.out.println("   " + p.getX() + ", " + p.getY());
+//                System.out.println("   " + p.getX() + ", " + p.getY()+" orientation= "+object.getOrientation());
 //            }
 //        }
     }
@@ -124,6 +125,6 @@ public class Barrier implements GameObjects {
 
     @Override
     public String toString() {
-        return "Akadály x: " + pos.getX() + " y: " + pos.getY() + " iránya: " + orientation;
+        return "Akadály Y: " + pos.getY() + " X: " + pos.getX() + " iránya: " + orientation;
     }
 }

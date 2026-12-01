@@ -9,6 +9,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class MapVO {
     static final int numberOfRows = 12;
@@ -94,6 +95,22 @@ public class MapVO {
 
     public String[][] getMap() {
         return map;
+    }
+
+    public void setMap(String[][] newMapData) {
+        map = newMapData;
+    }
+
+    public String[][] getMapCopy(MapVO map) {
+        String [][] originalData=map.getMap();
+        String[][] mapCopy = new String[originalData.length][originalData[0].length];
+        for (int i = 0; i < getNumberOfColumns(); i++) {
+            for (int j = 0; j < getNumberOfRows(); j++) {
+                String data=originalData[i][j].toLowerCase(Locale.ROOT);
+                mapCopy[i][j] = data;
+            }
+        }
+        return  mapCopy;
     }
 
     public List<Player> getPlayer() {

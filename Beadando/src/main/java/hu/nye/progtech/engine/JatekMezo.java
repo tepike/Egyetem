@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 
 public class JatekMezo {
-    private boolean objectCollected=false;
 
     /*
         Player1:(1) \u1f683 -> \uD83D\uDE83    🚃
@@ -71,7 +70,6 @@ Akadály Horizontal:(4) \u1F6E2 -> \uD83D\uDEE2  🛢
             }
         }
         Barrier.getBariersFromMap(map);
-        objectCollected=true;
         System.out.println("\n");
 
     }

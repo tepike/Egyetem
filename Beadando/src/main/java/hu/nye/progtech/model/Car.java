@@ -21,8 +21,8 @@ public class Car implements GameObjects {
     }
 
     public Car(Position pos) {
-        this.pos=pos;
-        this.orientation=Position.orientation.HORIZONTAL;
+        this.pos = pos;
+        this.orientation = Position.orientation.HORIZONTAL;
     }
 
     public int getLength() {
@@ -35,10 +35,7 @@ public class Car implements GameObjects {
     }
 
 
-    @Override
     public String toString() {
-        return "Jarmu adatok:\n"
-                + "Position X: " + pos.getX() + "\n"
-                + "\nPosition Y: " + pos.getY() + "\n";
+        return "Jarmu adatok:" + "Position Y: " + pos.getY() + " Position X: " + pos.getX() + "\n";
     }
 }

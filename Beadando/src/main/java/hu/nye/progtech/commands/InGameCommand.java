@@ -8,6 +8,8 @@ import java.io.FileNotFoundException;
 import java.util.*;
 
 public class InGameCommand extends MenuCommand {
+    public final JatekMezo jatekMezo = new JatekMezo();
+
     public InGameCommand(MapVO mapVO) {
         super(mapVO);
     }
@@ -51,22 +53,196 @@ public class InGameCommand extends MenuCommand {
 
     public void changePosition() {
         print("Move: ");
+
         String move = new Scanner(System.in).nextLine().toLowerCase(Locale.ROOT);
         String[] moveArray = move.split(" ");
         int x = moveArray[0].charAt(0) - 'a';
         int y = Integer.parseInt(String.valueOf(moveArray[0].charAt(1))) - 1;
         int distance = Integer.parseInt(String.valueOf(moveArray[1]));
+
         //Ha a distance távolság a ponttól > 11 akkor túl léphet
-        print("Step: " + move + " x= " + x + " y= " + y + " distance: " + distance);
+        //print("Step: " + move + " x= " + x + " y= " + y + " distance: " + distance);
+
         GameObjects selectedObject = ObjectList.findObjectAt(x, y);
-
-
+        print("Kiválasztott: " + selectedObject.toString());
+        String selectedOrientation = String.valueOf(selectedObject.getOrientation());
+//
+//        if (selectedObject != null) {
+//            System.out.println("Irány: "+selectedObject.getOrientation()+" Méret: "+selectedObject.getLength());
+//            print("Kezdo ertek x-re nézve: "+selectedObject.getOccupiedPositions().getFirst().getX()+" Vegzo ertek x-re nézve: "+selectedObject.getOccupiedPositions().getLast().getX()+" Mérete: "+selectedObject.getLength());
+//        }
         if (selectedObject != null) {
-            System.out.println("Irány: "+selectedObject.getOrientation()+" Méret: "+selectedObject.getLength());
-            print("Kezdo ertek x-re nézve: "+selectedObject.getOccupiedPositions().getFirst().getX()+" Vegzo ertek x-re nézve: "+selectedObject.getOccupiedPositions().getLast().getX());
+            boolean canMove = true;
+
+            //Az orientáció alapján kövessük le a mozgást. Ha tud menni akkor állítsuk át a mátrixot, töltsük újra az objektumokat majd break, hogy kilépjünk a ciklusból.
+            //Ha nem jó ahova lépni akarunk akkor kérjük újra az adatokat
+            if (selectedOrientation.equalsIgnoreCase("horizontal")) {
+                int leftMoveCoord = selectedObject.getOccupiedPositions().getFirst().getX();
+                int rightMoveCoord = selectedObject.getOccupiedPositions().getLast().getX();
+
+                if (distance > 0 && rightMoveCoord + distance <= 11) {
+
+                    // Ütközésvizsgálat
+                    for (int i = 1; i <= distance; i++) {
+
+                        if (ObjectList.isOccupied(rightMoveCoord + i, y)) {
+                            canMove = false;
+                        }
+                    }
+
+                    if (canMove) {
+
+                        String[][] updateMap = getMapVO().getMap();
+                        int length = ObjectList.findObjectAt(x, y).getLength();
+
+                        // Másolás jobbra
+                        for (int i = 0; i < length; i++) {
+                            updateMap[y][leftMoveCoord + i + distance] = updateMap[y][leftMoveCoord + i];
+                        }
+
+                        // Régi pozíció törlése
+                        for (int i = 0; i < distance; i++) {
+                            updateMap[y][leftMoveCoord + i] = "5";
+                        }
+
+                        getMapVO().setMap(updateMap);
+                        Barrier.getBariersFromMap(getMapVO());
+                    }
+                }
+                if (rightMoveCoord + distance >= 11) print("Nem léphetsz ki a pályáról pozitív");
+
+
+                if (distance < 0 && leftMoveCoord + distance >= 0) {
+
+                    // Ütközésvizsgálat
+                    for (int i = 1; i <= Math.abs(distance); i++) {
+
+                        if (ObjectList.isOccupied(leftMoveCoord - i, y)) {
+                            canMove = false;
+                        }
+                    }
+
+                    if (canMove) {
+                        String[][] updateMap = getMapVO().getMap();
+                        int length = ObjectList.findObjectAt(x, y).getLength();
+
+                        // Másolás balra
+                        for (int i = 0; i < length; i++) {
+                            updateMap[y][leftMoveCoord + i + distance] = updateMap[y][leftMoveCoord + i];
+                        }
+
+                        // Régi pozíció törlése
+                        for (int i = 0; i < Math.abs(distance); i++) {
+
+                            updateMap[y][rightMoveCoord - i] = "5";
+                        }
+
+                        getMapVO().setMap(updateMap);
+                        Barrier.getBariersFromMap(getMapVO());
+                    }
+                }
+                if (leftMoveCoord + distance <= 0) print("Nem léphetsz ki a pályáról negativ");
+
+
+            }
+
+            if (selectedOrientation.equalsIgnoreCase("vertical")) {
+
+                int topMoveCoord = selectedObject.getOccupiedPositions().getFirst().getY();
+                int bottomMoveCoord = selectedObject.getOccupiedPositions().getLast().getY();
+
+                if (distance > 0 && bottomMoveCoord + distance <= 11) {
+
+                    // Ütközésvizsgálat
+                    for (int i = 1; i <= distance; i++) {
+
+                        if (ObjectList.isOccupied(x, bottomMoveCoord + i)) {
+                            canMove = false;
+                        }
+                    }
+
+                    if (canMove) {
+
+                        String[][] updateMap = getMapVO().getMap();
+                        int length = ObjectList.findObjectAt(x, y).getLength();
+
+                        // Másolás lefelé
+                        for (int i = 0; i < length; i++) {
+                            updateMap[topMoveCoord + i + distance][x] = updateMap[topMoveCoord + i][x];
+                        }
+
+                        // Régi pozíció törlése
+                        for (int i = 0; i < distance; i++) {
+                            updateMap[topMoveCoord + i][x] = "5";
+                        }
+
+                        getMapVO().setMap(updateMap);
+                        Barrier.getBariersFromMap(getMapVO());
+                    }
+                }
+
+                if (bottomMoveCoord + distance > 11) {
+                    print("Nem léphetsz ki a pályáról pozitív");
+                }
+
+                if (distance < 0 && topMoveCoord + distance >= 0) {
+
+                    int moveDistance = -distance;
+
+                    // Ütközésvizsgálat
+                    for (int i = 1; i <= moveDistance; i++) {
+                        if (ObjectList.isOccupied(x, topMoveCoord - i)) {
+                            canMove = false;
+                        }
+                    }
+
+                    if (canMove) {
+
+                        String[][] updateMap = getMapVO().getMap();
+                        int length = ObjectList.findObjectAt(x, y).getLength();
+
+                        // Másolás felfelé
+                        for (int i = 0; i < length; i++) {
+                            updateMap[topMoveCoord + i + distance][x] = updateMap[topMoveCoord + i][x];
+                        }
+
+                        // Régi pozíció törlése
+                        for (int i = 0; i < moveDistance; i++) {
+                            updateMap[bottomMoveCoord - i][x] = "5";
+                        }
+
+                        getMapVO().setMap(updateMap);
+                        Barrier.getBariersFromMap(getMapVO());
+                    }
+                }
+
+                if (topMoveCoord + distance < 0) {
+                    print("Nem léphetsz ki a pályáról negatív");
+                }
+            }
+
+
         }
 
+    }
 
+    public boolean checkWinner() {
+
+        for (GameObjects object : new ObjectList().getObjectList()) {
+            for (Position p : object.getOccupiedPositions()) {
+                if (getPlayer().getFirst().getExitX() == p.getX()) {
+                    print(getPlayer().getFirst().playerName + " won!");
+                    print("Kilépő pont: " + getPlayer().getFirst().getExitX() + " Jármű pozicio:" + p.getX());
+                    return true;
+                }
+                if (getPlayer().getLast().getExitX() == p.getX()) {
+                    print(getPlayer().getLast().playerName + " won!");
+                    print("Kilépő pont: " + getPlayer().getLast().getExitX() + " Jármű pozicio:" + p.getX());
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
 
@@ -80,7 +256,7 @@ public class InGameCommand extends MenuCommand {
         }
 
         String playerName = getMapVO().getPlayer().get(playerId).playerName;
-        JatekMezo jatekMezo = new JatekMezo();
+        //JatekMezo jatekMezo = new JatekMezo();
         boolean running = true;
         Player p1 = getMapVO().getPlayer().getFirst();
         Player p2 = getMapVO().getPlayer().getLast();
@@ -133,6 +309,10 @@ public class InGameCommand extends MenuCommand {
                     if (playerId == 0) {
                         playerId++;
                     } else playerId--;
+//                    if(checkWinner()) {
+//                        running = false;
+//                        break;
+//                    }
                     break;
                 case "exit":
                     running = false;

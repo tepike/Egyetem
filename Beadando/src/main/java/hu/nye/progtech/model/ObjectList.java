@@ -19,6 +19,7 @@ public class ObjectList {
             }
 
         }
+        System.out.println("Nincs ilyen findObjectAt");
         return null;
     }
 
@@ -37,6 +38,9 @@ public class ObjectList {
 
     public static void addObject(GameObjects vehicle) {
         objectList.add(vehicle);
+    }
+    public static void resetObjectList() {
+        objectList.clear();
     }
 
     public List<GameObjects> getObjectList() {
