@@ -56,7 +56,7 @@ public class Barrier implements GameObjects {
         for (int i = 0; i < mapVo.getNumberOfColumns(); i++) {
             for (int j = 0; j < mapVo.getNumberOfRows(); j++) {
                 String element = map[i][j];
-                if (element.equals("h")) {
+                if ("h".equals(element)) {
                     position.add(new Position(j, i));
                 }
             }
@@ -71,7 +71,7 @@ public class Barrier implements GameObjects {
         for (int i = 0; i < mapVo.getNumberOfRows(); i++) {
             for (int j = 0; j < mapVo.getNumberOfColumns(); j++) {
                 String element = map[j][i];
-                if (element.equals("v")) {
+                if ("v".equals(element)) {
                     position.add(new Position(i, j));
                 }
             }
@@ -87,7 +87,7 @@ public class Barrier implements GameObjects {
         for (int i = 0; i < mapVo.getNumberOfColumns(); i++) {
             for (int j = 0; j < mapVo.getNumberOfRows(); j++) {
                 String element = map[i][j];
-                if (element.equals("1")) {
+                if ("1".equals(element)) {
                     position.add(new Position(j, i));
                 }
             }
@@ -101,7 +101,7 @@ public class Barrier implements GameObjects {
         for (int i = 0; i < mapVo.getNumberOfColumns(); i++) {
             for (int j = 0; j < mapVo.getNumberOfRows(); j++) {
                 String element = map[i][j];
-                if (element.equals("2")) {
+                if ("2".equals(element)) {
                     position.add(new Position(j, i));
                 }
             }
@@ -111,15 +111,7 @@ public class Barrier implements GameObjects {
                 position.clear();
             }
         }
-        //Törölj ki ha megvan az elemzés
-//        System.out.println("\nKigyűjtött adatok:\n");
-//        for (GameObjects object : new ObjectList().getObjectList()) {
-//            System.out.println("\n"+object);
-//
-//            for (Position p : object.getOccupiedPositions()) {
-//                System.out.println("   " + p.getX() + ", " + p.getY()+" orientation= "+object.getOrientation());
-//            }
-//        }
+
     }
 
 

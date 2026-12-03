@@ -5,7 +5,7 @@ public class Position {
     private int x;
     private int y;
 
-    enum orientation {
+    public enum orientation {
         VERTICAL, HORIZONTAL
     }
 

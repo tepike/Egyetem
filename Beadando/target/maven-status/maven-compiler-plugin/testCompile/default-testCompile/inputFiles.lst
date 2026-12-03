@@ -1,2 +1,15 @@
-C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\engine\RandomLepesTest.java
-C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\PlayersTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\commands\InGameCommand.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\commands\LoadGameTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\commands\MenuCommandTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\commands\SaveGameTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\engine\GenerateMapTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\engine\JatekMezoTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\engine\LocateSaveFolderTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\engine\RunTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\map\MapVOTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\BarrierTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\CarTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\GameObjectsTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\ObjectListTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\PlayerTest.java
+C:\Users\tepi7\Egyetem\Beadando\src\test\java\hu\nye\progtech\model\PositionTest.java

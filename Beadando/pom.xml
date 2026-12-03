@@ -20,14 +20,8 @@
         <checkstyle.version>10.17.0</checkstyle.version>
     </properties>
 
-    <!-- ============================================================
-         3. DEPENDENCIES
-         Mindharom test scope-pal: csak a tesztekhez kellenek,
-         a leszallitott JAR-ba NEM kerulnek bele.
-         ============================================================ -->
     <dependencies>
 
-        <!-- JUnit 5: maga a teszt keretrendszer -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -35,7 +29,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Mockito: hamis fuggosegek keszitese -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
@@ -43,7 +36,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Mockito + JUnit 5 osszekotes (a @ExtendWith annotaciohoz kell) -->
+
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
@@ -55,26 +48,12 @@
 
     <build>
         <plugins>
-
-            <!-- ====================================================
-                 SUREFIRE - o futtatja a teszteket a test fazisban.
-                 Alapbol Test-tel kezdodo vagy Test/Tests/TestCase
-                 vegu osztalyokat keres a src/test/java alatt.
-                 ==================================================== -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.version}</version>
             </plugin>
 
-            <!-- ====================================================
-                 JACOCO - lefedettseg meres.
-                 Harom vegrehajtas:
-                   prepare-agent : elinditja a merest (initialize)
-                   report        : HTML riport (verify)
-                   check         : a 80%-os kapu (verify)
-                 Riport: target/site/jacoco/index.html
-                 ==================================================== -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -122,18 +101,10 @@
                 </executions>
             </plugin>
 
-            <!-- ====================================================
-                 CHECKSTYLE - stilusellenorzes.
-                 failOnViolation=false : egyelore csak figyelmeztet.
-                 Ha szigoritani akarsz, allitsd true-ra.
-                 ==================================================== -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
                 <version>${checkstyle.plugin.version}</version>
-                <!-- A plugin alapbol regi Checkstyle-t hoz, ami a Java 21 szintaxist
-                     (switch ->, record, text block) nem mindig ismeri fel.
-                     Ezert rogzitjuk kulon egy ujabb verziot. -->
                 <dependencies>
                     <dependency>
                         <groupId>com.puppycrawl.tools</groupId>

@@ -1,2 +1,15 @@
-hu\nye\progtech\engine\RandomLepesTest.class
-hu\nye\progtech\model\PlayersTest.class
+hu\nye\progtech\engine\LocateSaveFolderTest.class
+hu\nye\progtech\map\MapVOTest.class
+hu\nye\progtech\model\BarrierTest.class
+hu\nye\progtech\model\ObjectListTest.class
+hu\nye\progtech\commands\SaveGameTest.class
+hu\nye\progtech\engine\RunTest.class
+hu\nye\progtech\model\GameObjectsTest.class
+hu\nye\progtech\commands\InGameCommandTest.class
+hu\nye\progtech\engine\GenerateMapTest.class
+hu\nye\progtech\model\PlayerTest.class
+hu\nye\progtech\commands\LoadGameTest.class
+hu\nye\progtech\model\CarTest.class
+hu\nye\progtech\engine\JatekMezoTest.class
+hu\nye\progtech\model\PositionTest.class
+hu\nye\progtech\commands\MenuCommandTest.class
