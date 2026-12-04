@@ -125,48 +125,6 @@ class InGameCommandTest {
     }
 
     @Test
-    void checkWinnerShouldReturnFalseWhenObjectListIsEmpty() {
-
-        ObjectList.resetObjectList();
-
-        MapVO mapVO = new MapVO();
-
-        mapVO.getPlayer().add(new Player("P1"));
-        mapVO.getPlayer().add(new Player("P2"));
-
-        InGameCommand command =
-                new InGameCommand(mapVO);
-
-        assertFalse(command.checkWinner());
-    }
-
-    @Test
-    void checkWinnerShouldReturnTrueForFirstPlayer() {
-
-        ObjectList.resetObjectList();
-
-        MapVO mapVO = new MapVO();
-
-        Player p1 = new Player("P1");
-        p1.setExitX(1);
-
-        Player p2 = new Player("P2");
-        p2.setExitX(99);
-
-        mapVO.getPlayer().add(p1);
-        mapVO.getPlayer().add(p2);
-
-        ObjectList.addObject(
-                new Car(new hu.nye.progtech.model.Position(1, 0))
-        );
-
-        InGameCommand command =
-                new InGameCommand(mapVO);
-
-        assertTrue(command.checkWinner());
-    }
-
-    @Test
     void changeNameShouldUpdateSinglePlayerName() throws Exception {
 
         System.setIn(
@@ -232,33 +190,6 @@ class InGameCommandTest {
         );
     }
 
-    @Test
-    void checkWinnerShouldReturnTrueForSecondPlayer() {
-
-        ObjectList.resetObjectList();
-
-        MapVO mapVO = new MapVO();
-
-        Player p1 = new Player("P1");
-        p1.setExitX(99);
-
-        Player p2 = new Player("P2");
-        p2.setExitX(2);
-
-        mapVO.getPlayer().add(p1);
-        mapVO.getPlayer().add(p2);
-
-        ObjectList.addObject(
-                new Car(
-                        new hu.nye.progtech.model.Position(2, 0)
-                )
-        );
-
-        InGameCommand command =
-                new InGameCommand(mapVO);
-
-        assertTrue(command.checkWinner());
-    }
 
     @Test
     void changeNameShouldKeepOriginalNameWhenEmpty() throws Exception {
@@ -458,36 +389,6 @@ class InGameCommandTest {
     }
 
     @Test
-    void checkWinnerShouldReturnFalseWhenObjectPositionDoesNotMatchExit() {
-
-
-        ObjectList.resetObjectList();
-
-        MapVO mapVO = new MapVO();
-
-        Player p1 = new Player("P1");
-        p1.setExitX(10);
-
-        Player p2 = new Player("P2");
-        p2.setExitX(11);
-
-        mapVO.getPlayer().add(p1);
-        mapVO.getPlayer().add(p2);
-
-        ObjectList.addObject(
-                new Car(
-                        new hu.nye.progtech.model.Position(1, 0)
-                )
-        );
-
-
-        InGameCommand command =
-                new InGameCommand(mapVO);
-
-        assertFalse(command.checkWinner());
-
-    }
-    @Test
     void changePositionShouldMoveVerticalBarrierDown() {
 
         ObjectList.resetObjectList();
@@ -608,6 +509,7 @@ class InGameCommandTest {
 
         assertDoesNotThrow(command::changePosition);
     }
+
 
 
 

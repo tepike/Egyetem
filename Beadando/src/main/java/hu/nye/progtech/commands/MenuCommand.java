@@ -11,15 +11,39 @@ import java.util.Scanner;
 public class MenuCommand extends Run {
 
 
-    private static boolean inGame;
+    static boolean inGame;
     static boolean commandFound = false;
     public int invalidCommand = 0;
     static final String[] avaibleCommands = new String[]{"Start", "Load", "Exit"};
+    private final Scanner sc = new Scanner(System.in);
 
     public MenuCommand(MapVO mapVO) {
         super(mapVO);
     }
+    void executeCommand(String command) {
 
+        InGameCommand inGameCommand = new InGameCommand(getMapVO());
+        LoadGame loadGame = new LoadGame();
+
+        switch (command) {
+
+            case "start":
+                inGame = true;
+                inGameCommand.gameCommand();
+                break;
+
+            case "load":
+                inGame = true;
+                loadGame.LoadGame(getMapVO());
+                inGameCommand.gameCommand();
+                break;
+
+            case "exit":
+                inGame = true;
+                System.exit(0);
+                break;
+        }
+    }
     public void printMenuCommand() {
         InGameCommand inGameCommand=new InGameCommand(getMapVO());
         LoadGame loadGame= new LoadGame();
@@ -30,26 +54,7 @@ public class MenuCommand extends Run {
             System.out.println("\t\t" + avaibleCommands[i]);
         }
         while (!inGame) {
-            switch (inputCommand()) {
-                case "start":
-                    System.out.println("\n");
-                    inGame = true;
-                    inGameCommand.gameCommand();
-                    break;
-                case "load":
-                    System.out.println("\nSaved Maps:");
-                    inGame = true;
-                    loadGame.LoadGame(getMapVO());
-                    inGameCommand.gameCommand();
-                    break;
-                case "exit":
-                    System.out.println("Exit sikeres");
-                    inGame = true;
-                    System.exit(0);
-                    break;
-                default:
-                    break;
-            }
+            executeCommand(inputCommand());
 
         }
     }
@@ -66,7 +71,6 @@ public class MenuCommand extends Run {
     public String inputCommand() {
         commandFound = false;
         System.out.print("Select a command: ");
-        Scanner sc = new Scanner(System.in);
         String command = sc.nextLine();
         while (!checkCommand(command)) {
             invalidCommand++;
@@ -77,7 +81,8 @@ public class MenuCommand extends Run {
                 }
                 invalidCommand = 0;
             }
-            inputCommand();
+            System.out.print("Select a command: ");
+            command=sc.nextLine();
         }
         return command;
     }

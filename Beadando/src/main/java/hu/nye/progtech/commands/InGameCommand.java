@@ -14,9 +14,11 @@ public class InGameCommand extends MenuCommand {
         super(mapVO);
     }
 
+    static boolean playerTurn = true;
     static int playerId = 0;
     public String[] avaibelCommands = {"'Help' -to show commands", "'Name' -to change player name", "'Move -to change position", "'Save' -then give name", "'Exit' -to close the game\n"};
     private int playersNumber = 0;
+    private final Scanner sc = new Scanner(System.in);
 
     public void print(String data) {
         System.out.println(data);
@@ -29,25 +31,24 @@ public class InGameCommand extends MenuCommand {
     }
 
     public void changeName(MapVO mapVO) {
-        Scanner scanner = new Scanner(System.in);
         if (playersNumber == 1) {
             print(mapVO.getPlayer().getFirst().playerName + " change to: (Press enter to skip change)");
-            String name = scanner.nextLine();
+            String name = new Scanner(System.in).nextLine();
             if (name.length() > 0) {
                 mapVO.getPlayer().getFirst().playerName = name;
             }
         }
         if (playersNumber == 2) {
             print(mapVO.getPlayer().getFirst().playerName + " change to: (Press enter to skip change)");
-            String name = scanner.nextLine();
+            String name = new Scanner(System.in).nextLine();
             ;
             if (name.length() > 0) {
                 mapVO.getPlayer().getFirst().playerName = name;
             }
             print(mapVO.getPlayer().getLast().playerName + " change to: (Press enter to skip change)");
-            name = scanner.nextLine();
+            String name2 = new Scanner(System.in).nextLine();
             if (name.length() > 0) {
-                mapVO.getPlayer().getLast().playerName = name;
+                mapVO.getPlayer().getLast().playerName = name2;
             }
         }
 
@@ -61,25 +62,32 @@ public class InGameCommand extends MenuCommand {
         print("" + move.length());
         while (move.length() < 3) {
             print("Move: ");
-            move = new Scanner(System.in).nextLine().toLowerCase(Locale.ROOT);
+            move = sc.nextLine().toLowerCase(Locale.ROOT);
         }
         moveArray = move.split(" ");
         int x = moveArray[0].charAt(0) - 'a';
         int y = Integer.parseInt(String.valueOf(moveArray[0].charAt(1))) - 1;
         int distance = Integer.parseInt(String.valueOf(moveArray[1]));
-
-        //Ha a distance távolság a ponttól > 11 akkor túl léphet
-        //print("Step: " + move + " x= " + x + " y= " + y + " distance: " + distance);
+        while (ObjectList.findObjectAt(x, y) == null) {
+            print("There is no object at " + x + ", " + y);
+            print("Move: ");
+            move = sc.nextLine().toLowerCase(Locale.ROOT);
+            while (move.length() < 3) {
+                print("Move: ");
+                move = sc.nextLine().toLowerCase(Locale.ROOT);
+            }
+            moveArray = move.split(" ");
+            x = moveArray[0].charAt(0) - 'a';
+            y = Integer.parseInt(String.valueOf(moveArray[0].charAt(1))) - 1;
+            distance = Integer.parseInt(String.valueOf(moveArray[1]));
+        }
 
         GameObjects selectedObject = ObjectList.findObjectAt(x, y);
-        print("Kiválasztott: " + selectedObject.toString());
         String selectedOrientation = String.valueOf(selectedObject.getOrientation());
+
 
         if (selectedObject != null) {
             boolean canMove = true;
-
-            //Az orientáció alapján kövessük le a mozgást. Ha tud menni akkor állítsuk át a mátrixot, töltsük újra az objektumokat majd break, hogy kilépjünk a ciklusból.
-            //Ha nem jó ahova lépni akarunk akkor kérjük újra az adatokat
             if (selectedOrientation.equalsIgnoreCase("horizontal")) {
                 int leftMoveCoord = selectedObject.getOccupiedPositions().getFirst().getX();
                 int rightMoveCoord = selectedObject.getOccupiedPositions().getLast().getX();
@@ -116,7 +124,6 @@ public class InGameCommand extends MenuCommand {
                 if (rightMoveCoord + distance > 11) {
                     print("Nem léphetsz ki a pályáról pozitív");
                 }
-
 
                 if (distance < 0 && leftMoveCoord + distance >= 0) {
 
@@ -233,72 +240,223 @@ public class InGameCommand extends MenuCommand {
         }
 
     }
+    public void changeCPUPosition(int x, int y, int distance) {
 
-    public boolean checkWinner() {
+        GameObjects selectedObject = ObjectList.findObjectAt(x, y);
 
-        for (GameObjects object : new ObjectList().getObjectList()) {
-            for (Position p : object.getOccupiedPositions()) {
-                print("P1 kijarat: "+getPlayer().getFirst().getExitX() +"p.getx= "+p.getX());
-                print("P2 kijarat: "+getPlayer().getLast().getExitX() +"p.getx= "+p.getX());
-                if (getPlayer().getFirst().getExitX() == p.getX()) {
-                    print("P1 kijarat: "+getPlayer().getFirst().getExitX() +"p.getx= "+p.getX());
-                    print(getPlayer().getFirst().playerName + " won!");
-                    return true;
+        if (selectedObject == null) {
+            print("Nincs objektum a megadott helyen.");
+            return;
+        }
+
+        boolean canMove = true;
+
+        if (selectedObject.getOrientation() == Position.orientation.HORIZONTAL) {
+
+            int leftMoveCoord =
+                    selectedObject.getOccupiedPositions().getFirst().getX();
+
+            int rightMoveCoord =
+                    selectedObject.getOccupiedPositions().getLast().getX();
+
+            if (distance > 0) {
+
+                if (rightMoveCoord + distance > 11) {
+                    return;
                 }
-                if (getPlayer().getLast().getExitX() == p.getX()) {
-                    print("P2 kijarat: "+getPlayer().getLast().getExitX() +"p.getx= "+p.getX());
-                    print(getPlayer().getLast().playerName + " won!");
-                    return true;
+
+                for (int i = 1; i <= distance; i++) {
+
+                    if (ObjectList.isOccupied(rightMoveCoord + i, y)) {
+                        canMove = false;
+                    }
+                }
+
+                if (canMove) {
+
+                    String[][] updateMap = getMapVO().getMap();
+                    int length = selectedObject.getLength();
+
+                    for (int i = 0; i < length; i++) {
+                        updateMap[y][leftMoveCoord + i + distance] =
+                                updateMap[y][leftMoveCoord + i];
+                    }
+
+                    for (int i = 0; i < distance; i++) {
+                        updateMap[y][leftMoveCoord + i] = "5";
+                    }
+
+                    getMapVO().setMap(updateMap);
+                    Barrier.getBariersFromMap(getMapVO());
+                }
+
+            } else {
+
+                int moveDistance = -distance;
+
+                if (leftMoveCoord - moveDistance < 0) {
+                    return;
+                }
+
+                for (int i = 1; i <= moveDistance; i++) {
+
+                    if (ObjectList.isOccupied(leftMoveCoord - i, y)) {
+                        canMove = false;
+                    }
+                }
+
+                if (canMove) {
+
+                    String[][] updateMap = getMapVO().getMap();
+                    int length = selectedObject.getLength();
+
+                    for (int i = 0; i < length; i++) {
+                        updateMap[y][leftMoveCoord + i + distance] =
+                                updateMap[y][leftMoveCoord + i];
+                    }
+
+                    for (int i = 0; i < moveDistance; i++) {
+                        updateMap[y][rightMoveCoord - i] = "5";
+                    }
+
+                    getMapVO().setMap(updateMap);
+                    Barrier.getBariersFromMap(getMapVO());
+                }
+            }
+
+        } else {
+
+            int topMoveCoord =
+                    selectedObject.getOccupiedPositions().getFirst().getY();
+
+            int bottomMoveCoord =
+                    selectedObject.getOccupiedPositions().getLast().getY();
+
+            if (distance > 0) {
+
+                if (bottomMoveCoord + distance > 5) {
+                    return;
+                }
+
+                for (int i = 1; i <= distance; i++) {
+
+                    if (ObjectList.isOccupied(x, bottomMoveCoord + i)) {
+                        canMove = false;
+                    }
+                }
+
+                if (canMove) {
+
+                    String[][] updateMap = getMapVO().getMap();
+                    int length = selectedObject.getLength();
+
+                    for (int i = 0; i < length; i++) {
+                        updateMap[topMoveCoord + i + distance][x] =
+                                updateMap[topMoveCoord + i][x];
+                    }
+
+                    for (int i = 0; i < distance; i++) {
+                        updateMap[topMoveCoord + i][x] = "5";
+                    }
+
+                    getMapVO().setMap(updateMap);
+                    Barrier.getBariersFromMap(getMapVO());
+                }
+
+            } else {
+
+                int moveDistance = -distance;
+
+                if (topMoveCoord - moveDistance < 0) {
+                    return;
+                }
+
+                for (int i = 1; i <= moveDistance; i++) {
+
+                    if (ObjectList.isOccupied(x, topMoveCoord - i)) {
+                        canMove = false;
+                    }
+                }
+
+                if (canMove) {
+
+                    String[][] updateMap = getMapVO().getMap();
+                    int length = selectedObject.getLength();
+
+                    for (int i = 0; i < length; i++) {
+                        updateMap[topMoveCoord + i + distance][x] =
+                                updateMap[topMoveCoord + i][x];
+                    }
+
+                    for (int i = 0; i < moveDistance; i++) {
+                        updateMap[bottomMoveCoord - i][x] = "5";
+                    }
+
+                    getMapVO().setMap(updateMap);
+                    Barrier.getBariersFromMap(getMapVO());
                 }
             }
         }
+    }
+
+    public boolean checkWinner() {
+        List<Player> player = getMapVO().getPlayer();
+        List<GameObjects> objects = new ObjectList().getObjectList();
+        int Player1 = objects.get(objects.size() - 2).getOccupiedPositions().getFirst().getX() + 1;
+        int Player2 = objects.get(objects.size() - 1).getOccupiedPositions().getFirst().getX();
+        if (Player1 == player.getFirst().getExitX()) {
+            print(player.getFirst().playerName + " Nyert!");
+            return true;
+        }
+        if (Player2 == player.getLast().getExitX()) {
+            print(player.getLast().playerName + " Nyert!");
+            return true;
+        }
+
+
         return false;
     }
 
 
     public void gameCommand() {
-        Scanner scanner = new Scanner(System.in);
-
+        List<Player> playerList = getMapVO().getPlayer();
         ObjectList objectList = new ObjectList();
         List<GameObjects> objects = objectList.getObjectList();
         for (GameObjects g : objects) {
             System.out.println(g.getOccupiedPositions());
         }
-
-        String playerName = getMapVO().getPlayer().get(playerId).playerName;
-        //JatekMezo jatekMezo = new JatekMezo();
-        boolean running = true;
-        Player p1 = getMapVO().getPlayer().getFirst();
-        Player p2 = getMapVO().getPlayer().getLast();
+        boolean running = false;
         print("Select Game Mode:\n1. Single Player\n2. Multiplayer");
         int choice = 0;
         while (true) {
             try {
-                choice = scanner.nextInt();
-                if (choice != 1 && choice != 2) {
-                    throw new InputMismatchException("Invalid game mode! Choose 1 or 2 ");
+                choice = sc.nextInt();
+                while (choice != 1 && choice != 2) {
+                    print("Please enter a number between 1 and 2");
+                    choice = sc.nextInt();
                 }
-                if (choice == 1 || choice == 2) {
-                    if (choice == 1) {
-                        playersNumber = 1;
-                        print("Do you want to change name: " + getPlayer().getFirst().playerName + " (Y/N)");
-                        String answer = scanner.nextLine();
-                        if (answer.equalsIgnoreCase("Y")) {
-                            changeName(getMapVO());
-                        }
-
+                if (choice == 1) {
+                    playersNumber = 1;
+                    print("Do you want to change name: " + playerList.getFirst().playerName + " (Y/N)");
+                    String answer = new Scanner(System.in).nextLine();
+                    if (answer.equalsIgnoreCase("Y")) {
+                        changeName(getMapVO());
                     }
-                    if (choice == 2) {
-                        playersNumber = 2;
-                        print("Do you want to change names? " + getPlayer().getFirst().playerName + " vs " + getPlayer().getLast().playerName + " (Y/N)");
-                        String answer = scanner.nextLine();
-                        if (answer.equalsIgnoreCase("Y")) {
-                            changeName(getMapVO());
-                        }
+                    running = true;
 
-                    }
-                    break;
                 }
+                if (choice == 2) {
+                    playersNumber = 2;
+                    playerList.getLast().playerName="Player2";
+                    print("Do you want to change names? " + playerList.getFirst().playerName + " vs " + playerList.getLast().playerName + " (Y/N)");
+                    String answer = new Scanner(System.in).nextLine();
+                    if (answer.equalsIgnoreCase("Y")) {
+                        changeName(getMapVO());
+                    }
+                    running = true;
+
+                }
+                break;
             } catch (NumberFormatException e) {
                 print(choice + " is not a number! " + "Please enter a valid NUMBER! Choose 1 or 2");
             } catch (InputMismatchException e) {
@@ -309,20 +467,41 @@ public class InGameCommand extends MenuCommand {
         printCommand();
         while (running) {
             jatekMezo.printMap(getMapVO(), getPlayer());
-            System.out.print(getMapVO().getPlayer().get(playerId).playerName + " " + " Choose: ");
-            String a = scanner.nextLine();
-            switch (a.toLowerCase()) {
-                case "move":
-                    print("'A1 1' -to move A1 +1 to Right/Up \n\t'A1 -1' -to mobe A1 -1 to Left/Down");
-                    changePosition();
+            if (playersNumber == 1) {
 
-                    if (playerId == 0) {
-                        playerId++;
-                    } else playerId--;
-                    if(checkWinner()) {
-                        running = false;
-                        break;
+                while (!playerTurn) {
+                    print("Ai lép!");
+                    List<Integer> list = CPUPlayer.cpuTurn(ObjectList.getObjectList());
+                    changeCPUPosition(list.getFirst(),list.get(1),list.getLast());
+                    jatekMezo.printMap(getMapVO(), getPlayer());
+                    playerTurn = !playerTurn;
+                    break;
+                }
+            }
+            System.out.print(getMapVO().getPlayer().get(playerId).playerName + " " + " Choose: ");
+            String a = new Scanner(System.in).nextLine().toLowerCase(Locale.ROOT);
+            switch (a) {
+                case "move":
+                    print("\t'A1 1' -to move A1 +1 to Right/Up \n\t'A1 -1' -to mobe A1 -1 to Left/Down");
+                    if (playersNumber == 1) {
+                        if (playerId == 0) {
+                            changePosition();
+                            playerTurn = !playerTurn;
+                        } else {
+                            playerTurn = !playerTurn;
+                        }
+
+
+                    } else {
+                        if (playerId == 0) {
+                            changePosition();
+                            playerId++;
+                        } else {
+                            changePosition();
+                            playerId--;
+                        }
                     }
+                    //checkWinner();
                     break;
                 case "exit":
                     running = false;
@@ -332,7 +511,7 @@ public class InGameCommand extends MenuCommand {
                     break;
                 case "save":
                     System.out.print("Save name: ");
-                    String Name = scanner.nextLine();
+                    String Name = sc.nextLine();
                     String saveName[] = Name.split(" ");
                     try {
                         new SaveGame().saveGame(getMapVO(), saveName[0]);
@@ -353,7 +532,6 @@ public class InGameCommand extends MenuCommand {
 
         }
         playersNumber = 0;
-        playerId = 0;
     }
 }
 

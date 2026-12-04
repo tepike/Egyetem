@@ -3,9 +3,12 @@ package hu.nye.progtech.commands;
 import hu.nye.progtech.map.MapVO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.io.ByteArrayInputStream;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.*;
 
 class MenuCommandTest {
 
@@ -65,4 +68,49 @@ class MenuCommandTest {
     void isInGameShouldBeFalseInitially() {
         assertFalse(MenuCommand.isInGame());
     }
+
+    @Test
+    void shouldReturnStartCommand() {
+
+        String input = "start\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        MenuCommand menuCommand = new MenuCommand(mapVO);
+
+        String result = menuCommand.inputCommand();
+
+        assertEquals("start", result);
+    }
+    @Test
+    void shouldAskAgainAfterInvalidCommand() {
+
+        String input = "alma\nstart\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        MenuCommand menuCommand = new MenuCommand(mapVO);
+
+        String result = menuCommand.inputCommand();
+
+        assertEquals("start", result);
+    }
+
+    @Test
+    void shouldResetInvalidCounterAfterThreeInvalidCommands() {
+
+        String input = """
+            alma
+            körte
+            szilva
+            start
+            """;
+
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        MenuCommand menuCommand = new MenuCommand(mapVO);
+
+        String result = menuCommand.inputCommand();
+
+        assertEquals("start", result);
+    }
+
 }

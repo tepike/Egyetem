@@ -12,6 +12,7 @@ import java.util.List;
 
 public class Run {
     private final MapVO mapVO;
+    public boolean inGame;
     private List<Player> player = new ArrayList<>();
     public Run(MapVO mapVO) {
         mapVO.setupMap();

@@ -43,7 +43,7 @@ public class ObjectList {
         objectList.clear();
     }
 
-    public List<GameObjects> getObjectList() {
+    public static List<GameObjects> getObjectList() {
         return objectList;
     }
 
