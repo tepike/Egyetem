@@ -3,10 +3,7 @@ package hu.nye.progtech.map;
 import hu.nye.progtech.engine.LocateSaveFolder;
 import hu.nye.progtech.model.*;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -41,7 +38,7 @@ public class MapVO {
         int readHeight = 0;
         map = new String[numberOfColumns][numberOfRows];
         if (LocateSaveFolder.avaibleSaves==0) {
-            br = new BufferedReader(new FileReader("Beadando/src/main/resources/map/default.txt"));
+            br = new BufferedReader(new InputStreamReader(getClass().getClassLoader().getResourceAsStream("map/default.txt")));
         } else {
             br = new BufferedReader((new FileReader(new LocateSaveFolder().SaveFolder + File.separator + mapName + ".txt")));
         }

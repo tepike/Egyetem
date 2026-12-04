@@ -398,24 +398,24 @@ public class InGameCommand extends MenuCommand {
             }
         }
     }
-
-    public boolean checkWinner() {
-        List<Player> player = getMapVO().getPlayer();
-        List<GameObjects> objects = new ObjectList().getObjectList();
-        int Player1 = objects.get(objects.size() - 2).getOccupiedPositions().getFirst().getX() + 1;
-        int Player2 = objects.get(objects.size() - 1).getOccupiedPositions().getFirst().getX();
-        if (Player1 == player.getFirst().getExitX()) {
-            print(player.getFirst().playerName + " Nyert!");
-            return true;
-        }
-        if (Player2 == player.getLast().getExitX()) {
-            print(player.getLast().playerName + " Nyert!");
-            return true;
-        }
-
-
-        return false;
-    }
+//
+//    public boolean checkWinner() {
+//        List<Player> player = getMapVO().getPlayer();
+//        List<GameObjects> objects = new ObjectList().getObjectList();
+//        int Player1 = objects.get(objects.size() - 2).getOccupiedPositions().getFirst().getX() + 1;
+//        int Player2 = objects.get(objects.size() - 1).getOccupiedPositions().getFirst().getX();
+//        if (Player1 == player.getFirst().getExitX()) {
+//            print(player.getFirst().playerName + " Nyert!");
+//            return true;
+//        }
+//        if (Player2 == player.getLast().getExitX()) {
+//            print(player.getLast().playerName + " Nyert!");
+//            return true;
+//        }
+//
+//
+//        return false;
+//    }
 
 
     public void gameCommand() {
